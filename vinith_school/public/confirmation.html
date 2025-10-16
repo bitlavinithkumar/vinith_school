@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admission Confirmation Document</title>
+  <style>
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      margin: 50px;
+      color: #000;
+      background-color: #fff;
+    }
+
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #000;
+      padding-bottom: 10px;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .header p {
+      margin: 5px 0;
+      font-size: 16px;
+    }
+
+    .section {
+      margin-bottom: 25px;
+    }
+
+    .section h2 {
+      font-size: 18px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+    }
+
+    .section p {
+      font-size: 16px;
+      margin: 4px 0;
+    }
+
+    .footer {
+      margin-top: 50px;
+    }
+
+    .signature-line {
+      margin-top: 60px;
+    }
+
+    .signature {
+      width: 40%;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-print {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    @media print {
+      .btn-print {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Vinith International School</h1>
+    <p>Affiliated to CBSE | School Code: VIS1234</p>
+    <p>Address: 123 Education Lane, Learning City, State - 123456</p>
+    <p>Phone: (012) 345-6789 | Email: info@vinithschool.edu.in</p>
+  </div>
+
+  <div class="section">
+    <h2>Student Admission Confirmation</h2>
+    <p>This is to confirm that the following student has successfully submitted the application for admission:</p>
+  </div>
+
+  <div class="section" id="studentDetails"></div>
+
+  <div class="footer">
+    <p>Date of Submission: <span id="submissionDate"></span></p>
+
+    <div class="signature-line">
+      <div class="signature">
+        ___________________________<br>
+        Parent / Guardian Signature
+      </div>
+      <div class="signature" style="float: right;">
+        ___________________________<br>
+        Admissions Officer
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-print" onclick="window.print()">🖨️ Print This Document</button>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem("studentData"));
+    const div = document.getElementById("studentDetails");
+    const dateSpan = document.getElementById("submissionDate");
+
+    if (data) {
+      div.innerHTML = `
+        <p><strong>Full Name:</strong> ${data.fullname}</p>
+        <p><strong>Age:</strong> ${data.Age}</p>
+        <p><strong>Date of Birth:</strong> ${data.dob}</p>
+        <p><strong>Gender:</strong> ${data.gender}</p>
+        <p><strong>Father's Name:</strong> ${data.fname}</p>
+        <p><strong>Mother's Name:</strong> ${data.mname}</p>
+        <p><strong>Address:</strong> ${data.Address}</p>
+        <p><strong>Previous School Name:</strong> ${data.pname || '-'}</p>
+        <p><strong>Classes Attended:</strong> ${data.sclass || '-'} to ${data.fclass || '-'}</p>
+        <p><strong>Academic Years:</strong> ${data.syear || '-'} to ${data.fyear || '-'}</p>
+        <p><strong>Marks Obtained:</strong> ${data.marks || '-'}</p>
+      `;
+      const today = new Date();
+      dateSpan.textContent = today.toLocaleDateString();
+    } else {
+      div.innerHTML = `<p>No admission data found. Please fill and submit the admission form first.</p>`;
+    }
+  </script>
+</body>
+</html>

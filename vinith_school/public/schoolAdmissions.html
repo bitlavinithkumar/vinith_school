@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>School Admission Form</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f8fb;
+      padding: 40px;
+    }
+
+    .form-container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #0a4c8b;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0 20px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #0a4c8b;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      background-color: #0a4c8b;
+      color: white;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #06396b;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .row input {
+      flex: 1;
+    }
+
+    @media (max-width: 600px) {
+      .row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Student Admission Form</h2>
+    <form id="admissionForm">
+      <input type="text" name="fullname" placeholder="Full Name" required />
+      <div class="row">
+        <input type="number" name="Age" placeholder="Age" required />
+        <input type="date" name="dob" required />
+      </div>
+      <select name="gender" required>
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+      <input type="text" name="fname" placeholder="Father's Name" required />
+      <input type="text" name="mname" placeholder="Mother's Name" required />
+      <textarea name="Address" placeholder="Address" required></textarea>
+      <input type="text" name="pname" placeholder="Previous School" />
+      <div class="row">
+        <input type="text" name="sclass" placeholder="Start Class" />
+        <input type="text" name="fclass" placeholder="End Class" />
+      </div>
+      <div class="row">
+        <input type="text" name="syear" placeholder="Start Year" />
+        <input type="text" name="fyear" placeholder="End Year" />
+      </div>
+      <input type="text" name="marks" placeholder="Marks Obtained" />
+      <button type="submit">Submit Application</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("admissionForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      localStorage.setItem("studentData", JSON.stringify(data));
+
+      const res = await fetch("http://localhost:3000/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (res.ok) {
+        window.location.href = "confirmation.html";
+      } else {
+        alert("Failed to submit. Try again.");
+      }
+    });
+  </script>
+</body>
+</html>

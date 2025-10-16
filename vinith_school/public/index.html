@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vinith International School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f7f9;
+      color: #333;
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #ffffff;
+      padding: 15px 30px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .head img {
+      width: 70px;
+      height: 70px;
+      border-radius: 10px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+    }
+
+    .head h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #003366;
+    }
+
+    .head p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-around;
+      background-color: #007bff;
+      color: white;
+      font-weight: 600;
+    }
+
+    .navbar p {
+      margin: 0;
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .navbar p:hover {
+      background-color: #0056b3;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: white;
+      color: #000;
+      min-width: 160px;
+      z-index: 10;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .dropdown-content p {
+      padding: 10px;
+      margin: 0;
+      border-bottom: 1px solid #eee;
+      background-color: #f7f7f7;
+    }
+
+    .dropdown-content p:hover {
+      background-color: #e0e0e0;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    marquee {
+      background-color: #e3f2fd;
+      padding: 8px;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 20px;
+      margin: 10px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    .part {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .important-news {
+      background-color: #e9f5ff;
+      padding: 15px;
+      border-radius: 8px;
+      flex: 1;
+      max-width: 300px;
+    }
+
+    .important-news h4 {
+      margin: 0 0 10px;
+      color: #003366;
+    }
+
+    .important-news ul {
+      padding-left: 20px;
+    }
+
+    .about-school {
+      flex: 2;
+    }
+
+    section h3 {
+      color: #003366;
+    }
+
+    hr {
+      margin: 10px 0;
+      border: 0;
+      height: 2px;
+      background-color: #007bff;
+      width: 100px;
+    }
+
+    /* .school-images {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+    } */
+
+    .school-images img {
+      width: 100%;
+      max-width: 100%;
+      
+    }
+
+    .mission, .vision {
+      background-color: #fff3cd;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 20px;
+      background-color: #f1f1f1;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .part {
+        flex-direction: column;
+      }
+
+      /* .school-images {
+        flex-direction: column;
+      } */
+
+      /* .school-images img {
+        width: 70%;
+        height: 30%;
+      } */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="head">
+    <img src="./logo.jpg" alt="Logo">
+    <div>
+      <h1>Vinith International School of Excellence</h1>
+      <p>Welcome to Vinith International School</p>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <p>Home</p>
+    <div class="dropdown">
+      <p>Administrative</p>
+      <div class="dropdown-content">
+        <p>Principal</p>
+        <p>Staff</p>
+        <p>Junior Lecturer</p>
+      </div>
+    </div>
+    <p>Campus</p>
+    <p><a href="./schoolAdmissions.html">Admissions</a></p>
+    <p>Infrastructure</p>
+    <div class="dropdown">
+      <p>Fee Payment</p>
+      <div class="dropdown-content">
+        <p>5<sup>th</sup> Class</p>
+        <p>6<sup>th</sup> Class</p>
+        <p>7<sup>th</sup> Class</p>
+        <p>8<sup>th</sup> Class</p>
+        <p>9<sup>th</sup> Class</p>
+        <p>10<sup>th</sup> Class</p>
+      </div>
+    </div>
+    <p>Gallery</p>
+    <p>Achievements</p>
+  </div>
+
+  <!-- Content Container -->
+  <div class="container">
+    <marquee>Welcome parents and students! 🎉 Admissions now open at Vinith International School of Excellence!</marquee>
+
+    <div class="part">
+      <div class="about-school">
+        <h3>About Our School</h3>
+        <hr>
+        <p>We are committed to excellence in education, shaping students to become future-ready with strong academic and ethical foundations.</p>
+      </div>
+      <div class="important-news">
+        <h4>Important News</h4>
+        <ul>
+          <li><a href="./studentLogin.html">Check the results</a></li>
+          <li><a href="#">Download exam hall tickets</a></li>
+          <li><a href="#">Upcoming events</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <h3>School Images</h3>
+      <hr>
+      <div class="school-images">
+        <img src="./th.jpg" alt="Campus 1">
+      </div>
+    </div>
+
+    <div class="mission">
+      <h3>Mission of Our School</h3>
+      <hr>
+      <p>To develop responsible global citizens by providing a high-quality, challenging education in a safe and supportive environment.</p>
+      <ul>
+        <li>Academic Excellence</li>
+        <li>Inclusive Environment</li>
+        <li>Personal Growth</li>
+      </ul>
+    </div>
+
+    <div class="vision">
+      <h3>Vision of Our School</h3>
+      <hr>
+      <p>To be a leading institution of education, cultivating innovation and creativity for a brighter future.</p>
+      <ul>
+        <li>Empowering students</li>
+        <li>Technological advancement</li>
+        <li>Leadership development</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin: 20px;">
+  <a href="studentLogin.html">
+    <button style="padding: 10px 20px; margin: 10px; font-size: 16px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">
+      Student Login
+    </button>
+  </a>
+  <a href="teacherLogin.html">
+    <button style="padding: 10px 20px; margin: 10px; font-size: 16px; background-color: #2196F3; color: white; border: none; border-radius: 5px; cursor: pointer;">
+      Teacher Login
+    </button>
+  </a>
+</div>
+
+
+  <!-- Footer -->
+  <div class="footer">
+    &copy; Vinith International School 2024 | Contact: <a href="mailto:vinith@gmail.com">vinith@gmail.com</a>
+  </div>
+
+</body>
+</html>
